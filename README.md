@@ -12,7 +12,7 @@
 
 </div>
 
-## 📖 1. Giới thiệu Dự án (Introduction)
+## 1. Giới thiệu Dự án (Introduction)
 
 **Tết Fit - Tu Luyện Calo Đạo** là một ứng dụng Web tương tác được xây dựng nhằm giải quyết nỗi lo "tăng cân ngày Tết" của mọi người. Thay vì là một ứng dụng đếm calo khô khan, dự án sử dụng concept "Nghiệp Chướng" (lượng calo nạp vào từ đồ ăn) và "Giải Nghiệp" (lượng calo tiêu hao qua vận động).
 
