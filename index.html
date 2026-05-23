@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tết Fit 2026 - Giải Nghiệp Calo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      :root {
+        --tet-bg: #fcf8f1;
+        --tet-red: #b91c1c;
+        --tet-gold: #facc15;
+        --tet-pink: #fff1f2;
+        --tet-green: #f0fdf4;
+      }
+      body {
+        font-family: 'Quicksand', sans-serif;
+        background-color: var(--tet-bg);
+        color: #333;
+        overflow-x: hidden;
+      }
+      .font-serif-title {
+        font-family: 'Playfair Display', serif;
+      }
+      .font-handwriting {
+        font-family: 'Dancing Script', cursive;
+      }
+      .shadow-soft {
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+      }
+      .category-tab.active {
+        background-color: var(--tet-gold);
+        color: #000;
+        box-shadow: 0 4px 10px rgba(250, 204, 21, 0.3);
+      }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+      
+      @keyframes petal-fall {
+        0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(110vh) translateX(100px) rotate(720deg); opacity: 0; }
+      }
+      .petal {
+        position: fixed;
+        top: -10%;
+        user-select: none;
+        pointer-events: none;
+        animation-name: petal-fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      .animate-spin-slow {
+        animation: spin 8s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
