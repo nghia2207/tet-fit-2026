@@ -50,8 +50,21 @@ const GuruChat: React.FC<GuruChatProps> = ({ netKcal, counts, exerciseCounts, us
         { role: 'user', content: contextHeader + userMessage.content }
       ]);
       setMessages(prev => [...prev, { role: 'model', content: response }]);
-    } catch (error) {
-      setMessages(prev => [...prev, { role: 'model', content: 'Nghiệp nặng quá, ta cạn lời!' }]);
+    } catch (error: any) {
+      console.error("GuruChat API Error:", error);
+      let errorMsg = 'Nghiệp nặng quá, ta cạn lời! (Lỗi không xác định)';
+      
+      if (error?.message?.includes('API key not valid') || error?.status === 400) {
+        errorMsg = 'Này đồ đệ, Sư Phụ chưa có API Key hợp lệ (hoặc key bị sai). Hãy xem lại file .env.local và khởi động lại Vite nhé!';
+      } else if (error?.status === 429) {
+        errorMsg = 'Nhiều đồ đệ hỏi quá, Sư Phụ đang bận tu luyện. Lát nữa hỏi lại nha!';
+      } else if (error?.status === 500) {
+        errorMsg = 'Nội công Sư Phụ đang rối loạn (Lỗi Server từ Google). Lát thử lại nha đồ đệ!';
+      } else {
+        errorMsg = `Lỗi rớt mạng hoặc sai API: ${error?.message || 'Hãy check console trình duyệt.'}`;
+      }
+      
+      setMessages(prev => [...prev, { role: 'model', content: errorMsg }]);
     } finally {
       setIsTyping(false);
     }
